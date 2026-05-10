@@ -10,12 +10,12 @@ export function UniversitiesPage() {
   const [city, setCity] = useState('All')
   const [category, setCategory] = useState('All')
   const [search, setSearch] = useState('')
-  const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    setLoading(true)
-    careerApi.getUniversities({ city, category, search }).then(setUniversities).finally(() => setLoading(false))
+    careerApi.getUniversities({ city, category, search }).then(setUniversities)
   }, [category, city, search])
+
+  const loading = universities.length === 0 && !search
 
   return (
     <section className="container-page py-12">
